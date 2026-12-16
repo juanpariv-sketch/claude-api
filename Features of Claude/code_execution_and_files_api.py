@@ -35,8 +35,6 @@ def add_assistant_message(messages, message):
 def chat(
     messages,
     system=None,
-    temperature=1.0,
-    stop_sequences=[],
     tools=None,
     thinking=False,
     thinking_budget=2000,
@@ -45,8 +43,6 @@ def chat(
         "model": model,
         "max_tokens": 10000,
         "messages": messages,
-        "temperature": temperature,
-        "stop_sequences": stop_sequences,
     }
 
     if thinking:
@@ -124,8 +120,8 @@ def download_file(id, filename=None):
 def get_metadata(id):
     return client.beta.files.retrieve_metadata(id)
 
-file_metadata = upload("streaming.csv")
-file_metadata
+file_metadata = upload(Path(__file__).resolve().parent / "streaming.csv")
+print(file_metadata,"\n")
 
 messages = []
 
@@ -146,6 +142,6 @@ No variables or library imports from previous executions exist. You need to rede
     ],
 )
 
-chat(messages, tools=[{"type": "code_execution_20250825", "name": "code_execution"}])
+print(chat(messages, tools=[{"type": "code_execution_20250825", "name": "code_execution"}]))
 
-download_file("file_011CPYZqxoMSsfbrSzFw8j9X")
+#download_file("file_011CPYZqxoMSsfbrSzFw8j9X")
