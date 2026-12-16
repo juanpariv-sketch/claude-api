@@ -142,6 +142,14 @@ No variables or library imports from previous executions exist. You need to rede
     ],
 )
 
-print(chat(messages, tools=[{"type": "code_execution_20250825", "name": "code_execution"}]))
+message = chat(messages, tools=[{"type": "code_execution_20250825", "name": "code_execution"}])
+print(message)
 
-#download_file("file_011CPYZqxoMSsfbrSzFw8j9X")
+for block in message.content:
+        if block.type == "code_execution_tool_result":
+            if block.content.type == "code_execution_result":
+                generated_file_id = block.content.content[0].file_id
+                print(f"Generated file ID: {generated_file_id}")
+        
+if generated_file_id:
+    download_file(generated_file_id)
